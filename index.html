@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vila Teológica | A Palavra no Morro</title>
+    <meta name="description"
+        content="Ensino teológico acessível para comunidades de Belo Horizonte. Fiel, Acolhedora e Transformadora.">
+
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="./src/img/Isotipo Amarelo.png">
+
+    <!-- Reset (mantive seu reset.css) -->
+    <link rel="stylesheet" href="./src/css/reset.css">
+
+    <!-- CSS principal (cole o style.css que eu entrego abaixo) -->
+    <link rel="stylesheet" href="./src/css/style.css">
+
+    <!-- CSS responsivo -->
+    <link rel="stylesheet" href="./src/css/responsivo.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==========================
+       HEADER — navegação principal
+       ========================== -->
+    <header class="site-header">
+        <div class="container header-grid">
+            <!-- Logo (duas variações para tema claro/escuro) -->
+            <a class="brand" href="index.html" aria-label="Vila Teológica — Início">
+                <img class="brand-img brand-light" src="./src/img/logo2 fundo branco.png"
+                    alt="Logo Vila Teológica (light)">
+                <img class="brand-img brand-dark" src="./src/img/logo2 fundo preto.png"
+                    alt="Logo Vila Teológica (dark)">
+            </a>
+
+            <!-- Navegação -->
+            <nav class="site-nav" id="nav" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#cursos">Cursos</a></li>
+                    <li><a href="#professores">Professores</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+
+            <!-- Controles (tema + menu) -->
+            <div class="header-controls">
+                <!-- botão alternar tema (JS manipula ícones) -->
+                <button id="theme-toggle" class="btn-icon" aria-label="Alternar tema">
+                    <!-- ícones SVG inline: moon / sun -->
+                    <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 0111.21 3 7 7 0 1021 12.79z" fill="currentColor" />
+                    </svg>
+                    <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:none"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                            stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                </button>
+
+                <!-- menu mobile toggle -->
+                <button class="btn-icon nav-toggle" aria-label="Abrir menu" title="Abrir menu">
+                    <svg id="icon-menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" />
+                    </svg>
+                    <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" style="display:none"
+                        aria-hidden="true">
+                        <path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================
+       MAIN
+       ========================== -->
+    <main id="main">
+
+        <!-- ===== HERO ===== -->
+        <section id="inicio" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title">CONHECIMENTO SEM ARROGÂNCIA.<br>FÉ SEM INGNORÂNCIA.</h1>
+                    <p class="hero-sub">Ensino teológico de qualidade, acessível às comunidades de Belo Horizonte.</p>
+                    <div class="hero-actions">
+                        <a class="btn primary" href="#sobre">Conheça o Projeto</a>
+                        <a class="btn outline" href="#contato">Fale Conosco</a>
+                    </div>
+                </div>
+
+                <div class="hero-media" aria-hidden="true">
+                    <!-- iframe placeholder (substitua VIDEO_ID) -->
+                    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Apresentação Vila Teológica"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SOBRE (Quem Somos) ===== -->
+        <section id="sobre" class="section-about">
+            <div class="container about-grid">
+                <div class="about-content">
+                    <h2 class="about-title"><span class="who">Quem</span> <span class="what">Somos</span></h2>
+                    <p class="lead">Uma ponte entre o saber teológico e a realidade da favela.</p>
+
+                    <!-- bloco: 3 cards horizontais -->
+                    <div class="cards cards--row">
+                        <article class="card">
+                            <div class="card-icon"><img src="./src/img/coração.svg" alt=""></div>
+                            <h3>Fiel</h3>
+                            <p>Comprometidos com o ensino bíblico, saudável e fiel às Escrituras.</p>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-icon"><img src="./src/img/acolhimento.svg" alt=""></div>
+                            <h3>Acolhedora</h3>
+                            <p>Um ambiente seguro, inclusivo e de comunhão cristã.</p>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-icon"><img src="./src/img/transformação.svg" alt=""></div>
+                            <h3>Transformadora</h3>
+                            <p>Promovendo fé prática e engajada com a comunidade.</p>
+                        </article>
+                    </div>
+
+                    <!-- bloco: cards verticais (o que fazemos / como / por que) -->
+                    <div class="cards-vertical">
+                        <article class="card-vertical">
+                            <h3>O que fazemos?</h3>
+                            <p class="descricao">Levamos ensino teológico acessível para dentro das comunidades urbanas,
+                                conectando fé e realidade social.</p>
+                            <p class="detalhe">Organização: Centros Educativos, Ações Comunitárias e Projetos Locais.
+                            </p>
+                        </article>
+
+                        <article class="card-vertical">
+                            <h3>Como fazemos?</h3>
+                            <p class="descricao">Por meio de cursos, oficinas e encontros presenciais, oferecemos
+                                formação teológica prática e contextualizada.</p>
+                            <p class="detalhe">Metodologia participativa, diálogo e prática de campo.</p>
+                        </article>
+
+                        <article class="card-vertical">
+                            <h3>Por que fazemos?</h3>
+                            <p class="descricao">Acreditamos que o conhecimento transforma realidades e que a teologia
+                                deve servir à vida cotidiana.</p>
+                            <p class="detalhe">Motivados pela fé, justiça social e amor ao próximo.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Nossas Unidades -->
+        <section class="polos-section">
+            <div class="container">
+
+                <h2 class="about-title"><span class="who">Nossas</span> <span class="what">Unidades</span></h2>
+
+                <div class="polos-grid">
+
+                    <!-- Polo Pedreira -->
+                    <div class="polo-card">
+                        <h3>Polo Pedreira Prado Lopes</h3>
+                        <p class="polo-local">
+                            <img src="./src/img/pin_location_map_marker.svg" alt="">
+                            Pedreira Prado Lopes, Belo Horizonte
+                        </p>
+                        <p class="polo-desc">
+                            Unidade localizada em uma das comunidades mais tradicionais de BH,
+                            com forte expressão cultural e relevância social.
+                        </p>
+                        <a href="https://wa.me/+553197718576" target="_blank" class="polo-btn">
+                            <img src="./src/img/whatsapp2.svg" alt="">
+                            Falar com a Unidade
+                        </a>
+                    </div>
+
+                    <!-- Polo Vila Paquetá -->
+                    <div class="polo-card">
+                        <h3>Polo Vila Paquetá</h3>
+                        <p class="polo-local">
+                            <img src="./src/img/pin_location_map_marker.svg" alt="">
+                            Vila Paquetá, Belo Horizonte
+                        </p>
+                        <p class="polo-desc">
+                            Ponto de atuação em forte expansão, com encontros semanais.
+                        </p>
+                        <a href="https://wa.me/+553197718576" target="_blank" class="polo-btn">
+                            <img src="./src/img/whatsapp2.svg" alt="">
+                            Falar com a Unidade
+                        </a>
+                    </div>
+
+                    <!-- Polo Vila Sumaré -->
+                    <div class="polo-card">
+                        <h3>Polo Vila Sumaré</h3>
+                        <p class="polo-local">
+                            <img src="./src/img/pin_location_map_marker.svg" alt="">
+                            Vila Sumaré, Belo Horizonte
+                        </p>
+                        <p class="polo-desc">
+                            Comunidade com forte atuação educacional e turmas ativas.
+                        </p>
+                        <a href="https://wa.me/+553197718576" target="_blank" class="polo-btn">
+                            <img src="./src/img/whatsapp2.svg" alt="">
+                            Falar com a Unidade
+                        </a>
+                    </div>
+
+                    <!-- Polo Estrela Dalva -->
+                    <div class="polo-card">
+                        <h3>Polo Estrela Dalva</h3>
+                        <p class="polo-local">
+                            <img src="./src/img/pin.svg" alt="">
+                            Estrela Dalva, Belo Horizonte
+                        </p>
+                        <p class="polo-desc">
+                            Unidade em crescimento, recebendo alunos de várias regiões.
+                        </p>
+                        <a href="https://wa.me/+553197718576" target="_blank" class="polo-btn">
+                            <img src="./src/img/whatsapp2.svg" alt="">
+                            Falar com a Unidade
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== CURSOS / JORNADA TEOLÓGICA ===== -->
+        <section id="cursos" class="section-courses">
+            <div class="container">
+                <h2 class="section-title">A Jornada Teológica</h2>
+                <p class="lead">8 módulos — 1 propósito: conectar fé, saber e prática.</p>
+
+                <!-- grid 2x4 (desktop) / 2 col mobile -->
+                <div class="jornada">
+                    <!-- cada .modulo usa ícone SVG (padronize em /src/img/*.svg) -->
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/bibliologia1.svg" alt="Ícone Bibliologia"></div>
+                        <h3>Bibliologia</h3>
+                        <p>Fundamentos da Palavra.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/teontologia.svg" alt="Ícone Teontologia"></div>
+                        <h3>Teontologia</h3>
+                        <p>O estudo de Deus.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/historia.svg" alt="Ícone História da Redenção">
+                        </div>
+                        <h3>História da Redenção</h3>
+                        <p>A narrativa da graça.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/eclesiologia2.svg" alt="Ícone Eclesiologia"></div>
+                        <h3>Eclesiologia</h3>
+                        <p>A comunidade viva.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/transformação.svg" alt="Ícone Ética Cristã"></div>
+                        <h3>Ética Cristã</h3>
+                        <p>Fé em ação.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/redencao.svg" alt="Ícone História da Igreja"></div>
+                        <h3>História da Igreja</h3>
+                        <p>A caminhada do povo de Deus.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/missiologia.svg" alt="Ícone Missiologia"></div>
+                        <h3>Missiologia</h3>
+                        <p>A missão no mundo.</p>
+                    </div>
+
+                    <div class="modulo">
+                        <div class="icon-modulo"><img src="./src/img/fogo.svg" alt="Ícone Escatologia"></div>
+                        <h3>Escatologia</h3>
+                        <p>A esperança futura.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!--  PROFESSORES — CARROSSEL 3D (FINAL) -->
+        <section id="professores" class="section-professores">
+
+            <div class="container">
+                <h2 class="section-title">Nossos Professores</h2>
+                <p class="lead">Conheça quem faz a Vila Teológica acontecer.</p>
+            </div>
+
+            <div class="prof-layout-wrapper">
+
+                <div id="prof-image-container" class="prof-image-container">
+                    <img data-index="0" class="testimonial-image" src="src/img/professores/Adriel Grando.png"
+                        alt="Professor Adriel Grando">
+                    <img data-index="1" class="testimonial-image" src="src/img/professores/Arthur Souza.png"
+                        alt="Professor Arthur Souza">
+                    <img data-index="2" class="testimonial-image" src="src/img/professores/Beatrice Oliveira.png"
+                        alt="Professor Beatrice Oliveira">
+                    <img data-index="3" class="testimonial-image" src="src/img/professores/Clara Oliveira.png"
+                        alt="Professor Clara Oliveira">
+                    <img data-index="4" class="testimonial-image" src="src/img/professores/Daniel Câmara.png"
+                        alt="Professor Daniel Câmara">
+                    <img data-index="5" class="testimonial-image" src="src/img/professores/Davi Alves.png"
+                        alt="Professor Davi Alves">
+                    <img data-index="6" class="testimonial-image" src="src/img/professores/Ebert Richard.png"
+                        alt="Professor Ebert Richard">
+                    <img data-index="7" class="testimonial-image" src="src/img/professores/Eric Vinícius.png"
+                        alt="Professor Eric Vinícius">
+                    <img data-index="8" class="testimonial-image" src="src/img/professores/Fabricio Corrêa.png"
+                        alt="Professor Fabricio Corrêa">
+                    <img data-index="9" class="testimonial-image" src="src/img/professores/Gabriel Mota.png"
+                        alt="Professor Gabriel Mota">
+                    <img data-index="10" class="testimonial-image" src="src/img/professores/Johnny Sampaio.png"
+                        alt="Professor Johnny Sampaio">
+                    <img data-index="11" class="testimonial-image" src="src/img/professores/Leandro Pereira.png"
+                        alt="Professor Leandro Pereira">
+                    <img data-index="12" class="testimonial-image" src="src/img/professores/Leonardo Amaral.png"
+                        alt="Professor Leonardo Amaral">
+                    <img data-index="13" class="testimonial-image" src="src/img/professores/Leonardo Rodrigues.png"
+                        alt="Professor Leonardo Rodrigues">
+                    <img data-index="14" class="testimonial-image" src="src/img/professores/Luis Felipe (Pipe).png"
+                        alt="Professor Luis Felipe (Pipe)">
+                    <img data-index="15" class="testimonial-image" src="src/img/professores/Marcos Júnior.png"
+                        alt="Professor Marcos Júnior">
+                    <img data-index="16" class="testimonial-image" src="src/img/professores/Mari Guzzoni.png"
+                        alt="Professor Mari Guzzoni">
+                    <img data-index="17" class="testimonial-image" src="src/img/professores/Mariana Oliveira.png"
+                        alt="Professor Mariana Oliveira">
+                    <img data-index="18" class="testimonial-image" src="src/img/professores/Mario Diniz.png"
+                        alt="Professor Mario Diniz">
+                    <img data-index="19" class="testimonial-image" src="src/img/professores/Matheus Alves.png"
+                        alt="Professor Matheus Alves">
+                    <img data-index="20" class="testimonial-image" src="src/img/professores/Maurício Avoletta.png"
+                        alt="Professor Maurício Avoletta">
+                    <img data-index="21" class="testimonial-image" src="src/img/professores/Renato Almeida.png"
+                        alt="Professor Renato Almeida">
+                    <img data-index="22" class="testimonial-image" src="src/img/professores/Rivanda Castro.png"
+                        alt="Professor Rivanda Castro">
+                    <img data-index="23" class="testimonial-image" src="src/img/professores/Rodrigo Ruas.png"
+                        alt="Professor Rodrigo Ruas">
+                    <img data-index="24" class="testimonial-image" src="src/img/professores/Ronaldo Martins.png"
+                        alt="Professor Ronaldo Martins">
+                    <img data-index="25" class="testimonial-image" src="src/img/professores/Samuel Calixto.png"
+                        alt="Professor Samuel Calixto">
+                    <img data-index="26" class="testimonial-image" src="src/img/professores/Sheyla Bandeira.png"
+                        alt="Professor Sheyla Bandeira">
+                    <img data-index="27" class="testimonial-image" src="src/img/professores/Tiago Guedes.png"
+                        alt="Professor Tiago Guedes">
+                </div>
+
+                <div class="prof-navigation-middle">
+                    <button id="prof-prev" class="nav-arrow" aria-label="Anterior">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+
+                    <button id="prof-next" class="nav-arrow" aria-label="Próximo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="prof-info-content">
+                    <h3 id="prof-name" class="prof-name">Carregando...</h3>
+                    <p id="prof-role" class="prof-role">Cargo</p>
+
+                    <div class="bio-wrapper">
+                        <p id="prof-bio" class="prof-bio">Biografia...</p>
+                    </div>
+
+                    <a id="prof-saibamais" class="btn-contato-prof" href="#" target="_blank">
+                        <img src="./src/img/whatsapp2.svg" alt="Whatsapp" style="width: 18px; filter: brightness(0);">
+                        Entrar em contato
+                    </a>
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <!-- ===== CONTATO ===== -->
+        <!-- substituí a estrutura antiga por esta organizada e responsiva -->
+        <section id="contato" class="contato">
+            <div class="container grid-contato">
+                <div class="contato-info">
+                    <h2>Contato</h2>
+                    <p>Quer se tornar um mantenedor ou tirar dúvidas?</p>
+
+                    <p><strong>Email:</strong>
+                        <a class="email-link"
+                            href="mailto:contato@vilateologica.com.br">contato@vilateologica.com.br</a>
+                    </p>
+
+                    <div class="social">
+                        <a class="social-btn" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">
+                            <img src="./src/img/instagram_black2.svg" alt="Instagram" class="social-icon"> Instagram
+                        </a>
+
+                        <a class="social-btn" href="https://wa.me/5531999999999" target="_blank"
+                            rel="noopener noreferrer" class="social-icon">
+                            <img src="./src/img/whatsapp2.svg" alt="WhatsApp" class="social-icon"> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contato-image-wrapper">
+                    <img src="./src/img/logo1 fundo preto.png" alt="Eu Faço Parte" class="marca-contato dark-only">
+
+                    <img src="./src/img/logo1 fundo branco.png" alt="Eu Faço Parte" class="marca-contato light-only">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <span id="year"></span> Vila Teológica — Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT (tema + menu) — mantive seu main.js -->
+    <script src="./src/js/script.js"></script>
+</body>
+
+</html>

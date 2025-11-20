@@ -1,0 +1,683 @@
+/* =========================================================
+   style.css — Vila Teológica (UI/UX Final v4.0)
+   ========================================================= */
+
+/* -------------------------
+   1. DESIGN TOKENS
+   ------------------------- */
+:root {
+  --primary: #f8ae19;
+  --primary-hover: #d99510;
+  --accent: #572508;
+
+  /* Dark Mode (Padrão) */
+  --bg: #050505;
+  --surface: #121212;
+  --surface-hover: #1e1e1e;
+  --text-main: #ffffff;
+  --text-muted: #a3a3a3;
+  --border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  /* Filtros de Ícones */
+  --icon-filter: brightness(0) saturate(100%) invert(66%) sepia(91%)
+    saturate(425%) hue-rotate(354deg) brightness(98%) contrast(95%);
+  --icon-white: brightness(0) invert(1);
+
+  /* ... suas outras variáveis de cores ... */
+
+  /* NOVAS VARIÁVEIS DE FONTE */
+  --font-heading: "Montserrat", sans-serif; /* Títulos, Destaques */
+  --font-body: "Open Sans", sans-serif; /* Corpo de Texto */
+}
+
+/* Light Mode (Refinado para Contraste) */
+[data-theme="light"] {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-hover: #f8f9fa;
+  --text-main: #1a1a1a;
+  --text-muted: #555555;
+  --border: rgba(0, 0, 0, 0.12);
+  --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+  --icon-white: brightness(0); /* Ícones ficam pretos no light */
+
+  /* Ajuste específico para o ícone de tema no modo claro */
+  --theme-icon-border-color: rgba(0, 0, 0, 0.3); /* Contorno mais visível */
+  --theme-icon-color: #333; /* Cor do ícone */
+}
+
+/* -------------------------
+   2. BASE & TIPOGRAFIA
+   ------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-body); /* Aplica Open Sans ao texto corrido */
+  /* ... outras propriedades como cor de fundo e transição ... */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Títulos Responsivos */
+/* NOVO: Aplica a Montserrat aos Títulos */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); /* Aplica Montserrat */
+  font-weight: 900; /* Use o peso mais forte para impacto, como no projeto */
+}
+
+h1.hero-title {
+  font-size: 2.7rem; /* Tamanho grande para destaque */
+  line-height: 1;
+  margin-bottom: 1.5rem;
+} 
+
+p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+ul {
+  list-style: none;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- UI ELEMENT: BOTÕES GERAIS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(248, 174, 25, 0.3);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #000;
+}
+.btn.primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn.outline {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: transparent;
+}
+.btn.outline:hover {
+  background: rgba(248, 174, 25, 0.1);
+}
+
+/* -------------------------
+   3. HEADER
+   ------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="light"] .site-header {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.header-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: center;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+/* Logos */
+.brand-img {
+  width: 130px;
+  height: auto;
+}
+.brand-light,
+.brand-dark {
+  display: none;
+}
+[data-theme="dark"] .brand-dark {
+  display: block;
+}
+[data-theme="light"] .brand-light {
+  display: block;
+}
+
+/* Nav Desktop */
+.site-nav {
+  justify-self: center;
+}
+.nav-list {
+  display: flex;
+  gap: 2rem;
+}
+.nav-list a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  opacity: 0.9;
+}
+.nav-list a:hover {
+  color: var(--primary);
+  opacity: 1;
+}
+
+/* Controles (Tema e Hamburguer) */
+.header-controls {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+/* Ajuste do botão de tema para o modo claro (Correção #3 e #4) */
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+
+  /* Centralização Flexbox */
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#icon-moon {
+  /* Desloca 1 pixel para a esquerda e 1 pixel para baixo */
+  transform: translate(-1px, 1px);
+}
+
+[data-theme="light"] .btn-icon {
+  border-color: var(
+    --theme-icon-border-color
+  ); /* Contorno mais forte no light */
+  color: var(--theme-icon-color); /* Ícone mais escuro no light */
+}
+.btn-icon:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.nav-toggle {
+  display: none;
+}
+
+/* -------------------------
+   4. HERO & SOBRE
+   ------------------------- */
+.hero {
+  padding: 5rem 0;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.hero-media iframe {
+  width: 100%;
+  height: 340px;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  border: none;
+}
+
+/* Ajuste de espaçamento para os botões do Hero (Correção #2 no mobile) */
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-about {
+  padding: 5rem 0;
+  background: var(--bg);
+}
+.about-title {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.about-title .who {
+  color: var(--primary);
+}
+.lead {
+  text-align: center;
+  display: block;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+/* Cards UI */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 300px;
+  text-align: center;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: var(--card-shadow);
+}
+.card-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-icon img {
+  width: 30px;
+  filter: brightness(0) invert(1);
+}
+
+.cards-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+.card-vertical {
+  width: 100%;
+  max-width: 800px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+.card-vertical:hover {
+  border-color: var(--primary);
+}
+.card-vertical h3 {
+  color: var(--primary);
+}
+
+/* -------------------------
+   5. UNIDADES (Correção Botões)
+   ------------------------- */
+.polos-section {
+  padding: 4rem 0;
+}
+.polos-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.polos-grid {
+  display: grid;
+  /* SUBSTITUA pela linha abaixo para forçar 2 colunas de tamanhos iguais */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.polo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.polo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: var(--card-shadow);
+}
+.polo-card h3 {
+  color: var(--primary);
+}
+
+.polo-local {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+}
+.polo-local img {
+  width: 18px;
+  filter: var(--icon-white);
+  opacity: 0.8;
+}
+.polo-desc {
+  margin-bottom: 2rem;
+  flex-grow: 1;
+} /* Empurra o botão para baixo */
+
+/* BOTÃO RESTAURADO (UX CORRIGIDO) */
+.polo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--primary);
+  color: #000; /* Contraste alto */
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  margin-top: auto; /* Fixa no fundo do card */
+  transition: 0.3s;
+
+  max-width: 250px;
+  width: fit-content;
+  margin: 0;
+}
+.polo-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(248, 174, 25, 0.3);
+}
+.polo-btn img {
+  width: 20px;
+  filter: brightness(0);
+} /* Ícone sempre preto */
+
+/* -------------------------
+   6. CURSOS (Jornada)
+   ------------------------- */
+.section-courses {
+  padding: 5rem 0;
+}
+.section-courses .section-title {
+  text-align: center;
+  color: var(--primary);
+}
+.jornada {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.modulo {
+  background: var(--primary);
+  color: #000;
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+/* ADICIONE OU SUBSTITUA ESTA PARTE: */
+.modulo p {
+  color: rgba(
+    0,
+    0,
+    0,
+    0.7
+  ); /* Aqui está a mágica: Preto com leve transparência */
+  font-size: 0.9rem;
+  font-style: var(--theme-icon-border-color);
+  margin: 0;
+  font-weight: 500; /* Deixa um pouco mais encorpado se quiser */
+}
+.modulo:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(248, 174, 25, 0.4);
+}
+.icon-modulo img {
+  width: 40px;
+  filter: brightness(0) opacity(0.85);
+} /* Ícone escuro */
+
+/* -------------------------
+   7. PROFESSORES (Correção Botão + Layout)
+   ------------------------- */
+.section-professores {
+  padding: 5rem 0;
+  overflow: hidden;
+}
+.section-professores .section-title {
+  text-align: center;
+  color: var(--primary);
+}
+
+.prof-layout-wrapper {
+  display: grid;
+  grid-template-columns: 45% 80px 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+/* 3D Container */
+.prof-image-container {
+  width: 100%;
+  height: 420px;
+  position: relative;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.testimonial-image {
+  position: absolute;
+  width: 280px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+  border: 4px solid var(--surface);
+}
+
+/* Info */
+.prof-info-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.prof-name {
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+  font-size: 2rem;
+}
+.prof-role {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+.prof-bio {
+  font-size: 1.05rem;
+  min-height: 100px;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* BOTÃO PROFESSOR CORRIGIDO (Igual Unidades) */
+.btn-contato-prof {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary);
+  color: #000;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.btn-contato-prof:hover {
+  background: var(--primary-hover);
+  transform: translateY(-3px);
+}
+
+/* Setas */
+.prof-navigation-middle {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1rem;
+  align-items: center;
+}
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.nav-arrow:hover {
+  background: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+
+/* -------------------------
+   8. CONTATO & FOOTER
+   ------------------------- */
+.contato {
+  padding: 5rem 0;
+  background: var(--bg);
+  position: relative;
+}
+.grid-contato {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.contato-info h2 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+.email-link {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--primary);
+}
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.social-btn {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.social-btn:hover {
+  border-color: var(--primary);
+  transform: translateX(5px);
+}
+.social-icon {
+  width: 24px;
+  filter: var(--icon-white);
+}
+
+/* Marca d'água (Correção #5 e #6) */
+.contato-image-wrapper {
+  display: flex;
+  justify-content: center;
+  opacity: 0.5; /* Mais visível no dark */
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+  align-items: center;
+}
+.marca-contato {
+  max-width: 220px; /* Um pouco maior que antes */
+}
+
+/* Modo Claro: Imagem específica para a marca d'água */
+[data-theme="light"] .contato-image-wrapper {
+  opacity: 0.8; /* No modo claro, pode ser mais sutil */
+  filter: none; /* Remove qualquer filtro invertido */
+}
+/* Esconde a imagem dark no modo claro */
+[data-theme="light"] .marca-contato.dark-only {
+  display: none;
+}
+/* Mostra a imagem light no modo claro */
+.marca-contato.light-only {
+  display: none;
+} /* Escondido por padrão */
+[data-theme="light"] .marca-contato.light-only {
+  display: block;
+}
+
+.site-footer {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}

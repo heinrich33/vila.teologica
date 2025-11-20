@@ -1,0 +1,210 @@
+/* =========================================================
+   responsivo.css — Correções de Layout e Alinhamento
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   TABLETS / NOTEBOOKS PEQUENOS (max 1200px)
+   ---------------------------------------------------------- */
+@media (max-width: 1200px) {
+  /* Mantém o grid de 3 colunas se couber bem */
+  .jornada {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ----------------------------------------------------------
+   TABLETS E RESOLUÇÕES INTERMEDIÁRIAS (max 992px)
+   ---------------------------------------------------------- */
+@media (max-width: 992px) {
+  /* 1. HEADER & MENU */
+  .header-grid {
+    grid-template-columns: 1fr auto;
+    padding: 0.5rem 0;
+  }
+  .nav-toggle {
+    display: flex;
+    z-index: 1100;
+  }
+
+  /* Menu Fullscreen */
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: all 0.4s ease;
+    z-index: 1000;
+  }
+  .site-nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    text-align: center;
+    gap: 2.5rem;
+    display: flex;
+  }
+  .nav-list a {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  /* 2. HERO ALINHAMENTO */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.5rem;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-media iframe {
+    height: 320px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  /* 3. JORNADA DINÂMICA */
+  .jornada {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .modulo {
+    flex: 1 1 300px;
+    max-width: 400px;
+  }
+
+  /* 4. PROFESSORES (Correção Ordem e Seta) */
+  .prof-layout-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prof-image-container {
+    order: 1;
+    height: 360px;
+    margin-bottom: 1rem;
+  }
+
+  .prof-info-content {
+    order: 2;
+    text-align: center;
+    align-items: center;
+    padding: 0 1rem;
+    width: 100%;
+  }
+  .prof-bio {
+    text-align: center;
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Setas centralizadas abaixo das imagens (Correção #1) */
+  .prof-navigation-middle {
+    order: 3;
+    flex-direction: row; /* Setas lado a lado */
+    justify-content: center; /* Centralizadas */
+    width: 100%;
+    margin-top: 0rem; /* Remove margem superior excessiva */
+  }
+
+  /* 5. CONTATO */
+  .grid-contato {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.5rem;
+  }
+  .social {
+    align-items: center;
+  }
+  .contato-image-wrapper {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   CELULARES (max 600px)
+   ---------------------------------------------------------- */
+@media (max-width: 600px) {
+  .container {
+    width: 92%;
+  }
+
+  /* Tipografia menor */
+  h1 {
+    font-size: 2.1rem;
+  }
+  .hero-sub {
+    font-size: 1rem;
+  }
+
+  h1.hero-title {
+    font-size: 1.6rem; /* Tamanho grande para destaque */
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Jornada: volta a ser coluna única para não espremer */
+  .jornada {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .modulo {
+    max-width: 100%;
+  }
+
+  /* Ajuste Imagem 3D Mobile */
+  .prof-image-container {
+    height: 300px;
+    perspective: 600px;
+  }
+  .testimonial-image {
+    width: 220px;
+    border-width: 3px;
+  }
+
+  /* Botões Full Width E COM ESPAÇAMENTO (Correção #2) */
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.8rem; /* Espaçamento entre botões */
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .social-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .polo-btn {
+    width: 100%;
+  }
+
+  /* Logo menor */
+  .brand-img {
+    width: 110px;
+  }
+
+  /* Ajuste do ícone de tema no header mobile (Correção #4) */
+  .header-controls .btn-icon {
+    margin-right: 0.5rem; /* Adiciona um pequeno espaço à direita do ícone da lua/sol */
+  }
+}
