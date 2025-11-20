@@ -24,11 +24,11 @@ As especificações de design seguem o manual de marca, utilizando:
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [INSERIR A URL DO SEU REPOSITÓRIO AQUI]
+    git clone https://github.com/heinrich33/vila.teologica.git
     ```
 2.  **Navegue até a pasta do projeto:**
     ```bash
-    cd nome-do-seu-repositorio
+    cd vila.teologica
     ```
 3.  Abra o arquivo `index.html` diretamente no seu navegador.
 
